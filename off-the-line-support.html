@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>잠시 꺼둠 (Off the Line) — 고객지원 / Support</title>
+  <style>
+    :root {
+      --bg: #EAE5DA;
+      --card: #FBF9F4;
+      --text: #332F2B;
+      --muted: #6B655D;
+      --accent: #332F2B;
+      --link: #7A5626;
+      --border: #D9D2C4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: 0.02em; }
+    h2 { margin: 22px 0 6px; font-size: 16.5px; }
+    h2:first-of-type { margin-top: 12px; }
+    p, li { font-size: 15px; margin: 6px 0; }
+    ul { padding-left: 20px; }
+    .meta { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+    .badge {
+      display: inline-block;
+      background: #EFECE3;
+      color: #332F2B;
+      border: 1px solid #D9D2C4;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .lang-toggle { margin-bottom: 16px; }
+    .lang-toggle button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      margin-right: 6px;
+    }
+    .lang-toggle button.active {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+    .hidden { display: none; }
+    a { color: var(--link); }
+    .qa { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px; }
+    .q { font-weight: 600; margin: 0 0 4px; }
+    .a { margin: 0; }
+    footer {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="lang-toggle">
+      <button id="btn-ko" class="active" onclick="setLang('ko')">한국어</button>
+      <button id="btn-en" onclick="setLang('en')">English</button>
+    </div>
+
+    <!-- ────────────────────────── 한국어 ────────────────────────── -->
+    <div id="sec-ko" class="card">
+      <span class="badge">고객지원</span>
+      <h1>잠시 꺼둠 (Off the Line)</h1>
+      <p class="meta">문의: <a href="mailto:k2prokim@naver.com">k2prokim@naver.com</a> · 보통 1~2일 안에 답장드려요 · 개발자: hakhyoun kim (Mustoy · 기막힌스튜디오)</p>
+
+      <p>잠시 꺼둠은 사람 많은 지하철·버스에서 이어폰을 끼고, 잠깐 폰을 내려놓고 사색할 수 있도록 만든 아주 단순한 타이머입니다. 광고는 없고, 회원가입도 필요 없습니다.</p>
+
+      <div class="qa">
+        <p class="q">어떻게 쓰나요?</p>
+        <p class="a">출발 화면에서 시간을 조절하거나 출발역·도착역을 고르고, 큰 <strong>나에게 시간 선물하기</strong> 버튼을 누르면 됩니다. 화면에 안내가 나오면 폰을 엎어 두거나 <strong>완전 블랙</strong>을 눌러 눈을 쉬게 해 주세요. 도착하면 진동과 함께 티켓이 열립니다.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">출발역이 저절로 바뀌어요.</p>
+        <p class="a">위치 권한을 허용해 두면 앱이 열릴 때 현재 위치 근처의 지하철역(서울 1~9호선 397개 역)을 <strong>기기 안에서만</strong> 찾아 출발역으로 채워 줍니다. 위치나 결과는 저장하지 않으며, 출발역 글자를 눌러 언제든 직접 바꿀 수 있습니다.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">소리가 안 나오거나 너무 작아요.</p>
+        <p class="a">잠시 꺼둠은 기본이 <strong>무음(내 음악 그대로)</strong>이라 소리가 나지 않고, 듣던 음악을 끊지 않아요. 소리를 듣고 싶으면 출발 버튼 아래 소리 한 줄을 눌러 <strong>자동 추천</strong>이나 자연음 8종 중 하나를 고르세요 — 출발하면 2.5초 동안 부드럽게 커지고, 도착하면 3초 동안 천천히 꺼집니다. 크기는 설정(오른쪽 위 아이콘)에서 약하게 · 보통 · 조금 크게 중에 고를 수 있어요.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">도착 알림이 오지 않아요.</p>
+        <p class="a">설정에서 <strong>도착 2분 전 알림</strong>이 켜짐인지 확인하고, 처음 출발할 때 나오는 알림 권한을 허용해 주세요. 아이폰의 집중 모드(방해 금지)나 알림 설정에서 잠시 꺼둠 알림이 허용되어 있는지도 봐 주세요. 알림은 기기 안에서만 울리는 로컬 알림이며, 거부해도 타이머·진동·화면 안내는 그대로 동작합니다.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">출발 화면에 동네 이름 대신 '지금 여기'가 보여요.</p>
+        <p class="a">위치 권한을 허용하지 않았거나 오프라인이거나 날씨를 확인하지 못한 상태입니다. 설정의 날씨 기준을 '자동'으로 두고 다시 열면 확인을 시도합니다. 날씨가 없어도 '자동 추천'을 고른 경우에는 현재 시간대에 맞춰 소리를 골라 줍니다.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">기록이 사라졌어요 / 다른 기기로 옮기고 싶어요.</p>
+        <p class="a">탑승 기록·메모·도착지 프리셋은 개인정보 보호를 위해 <strong>기기 안에만</strong> 저장됩니다. 앱을 삭제하거나 기기를 바꾸면 이전되지 않으니 양해해 주세요.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">광고가 있나요? 요금은 어떻게 되나요?</p>
+        <p class="a">잠시 꺼둠에는 <strong>광고가 없습니다.</strong> 지금은 모든 기능을 무료로 쓸 수 있고 회원가입도 없습니다. 앞으로 선택형 Pro 기능이 추가되더라도 결제는 Apple App Store를 통해서만 진행됩니다.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">개인정보는 어떻게 처리되나요?</p>
+        <p class="a">회원가입·서버 저장·광고·추적이 없고 모든 기록은 기기 안에만 있습니다. 위치는 가까운 출발역 찾기(기기 안에서만), 지금 있는 동네 표시, 날씨에 맞는 소리 추천에만 쓰고 어디에도 저장하지 않습니다. 자세한 내용은 <a href="https://mustoyk2-ctrl.github.io/off-the-line-privacy.html">개인정보 처리방침</a>을 봐 주세요.</p>
+      </div>
+    </div>
+
+    <!-- ────────────────────────── English ────────────────────────── -->
+    <div id="sec-en" class="card hidden">
+      <span class="badge">Support</span>
+      <h1>Off the Line</h1>
+      <p class="meta">Contact: <a href="mailto:k2prokim@naver.com">k2prokim@naver.com</a> · We usually reply within 1–2 days · Developer: hakhyoun kim (Mustoy · 기막힌스튜디오)</p>
+
+      <p>Off the Line is an ultra-simple timer made for crowded subways and buses: earphones in, phone down, let your mind wander for a few quiet minutes. No ads, no sign-up.</p>
+
+      <div class="qa">
+        <p class="q">How do I use it?</p>
+        <p class="a">On the Depart screen, set your minutes (or pick a departure and arrival station), then press the big <strong>Give myself some time</strong> button. Follow the gentle guide: flip your phone face down or tap <strong>Full black</strong>. When you arrive, a soft vibration opens your ticket.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">My departure station keeps changing by itself.</p>
+        <p class="a">When location permission is granted, the App quietly finds the nearest subway station (397 stations on Seoul Lines 1–9) <strong>on your device only</strong> when it opens and fills it in as your departure stop. The position and result are never stored, and you can tap the station name to change it anytime.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">I can't hear the sound, or it's too quiet.</p>
+        <p class="a">Off the Line is <strong>Silent (keep your own music)</strong> by default, so nothing plays and your music is not interrupted. To hear a sound, tap the sound line under the Depart button and pick <strong>Auto pick</strong> or one of eight nature sounds — it fades in over 2.5 seconds and fades out over 3 seconds when you arrive. Open Settings (top-right icon) to choose a Sound level: Soft, Gentle, or A bit louder.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">I'm not getting arrival alerts.</p>
+        <p class="a">Check that <strong>Pre-arrival alert</strong> is On in Settings, and allow notifications when prompted on your first departure. On iPhone, also check that Focus / Do Not Disturb or Notifications settings allow Off the Line alerts. Alerts are local notifications delivered on your device only; even if notifications are denied, the timer, haptics, and on-screen cues still work.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">The Depart screen shows "Right here" instead of a neighborhood name.</p>
+        <p class="a">That means location permission wasn't granted, you're offline, or the weather lookup failed. Keep Weather source on Auto and reopen the App to try again. Even without weather, if Auto pick is selected the sound is chosen from the time of day.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">My records disappeared / Can I move them to a new phone?</p>
+        <p class="a">For privacy, your ride records, notes, and destination presets are stored <strong>only on your device</strong>. They do not transfer when you delete the App or switch phones.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">Are there ads? How much does it cost?</p>
+        <p class="a">Off the Line has <strong>no ads.</strong> Every feature is free right now and no sign-up is needed. If optional Pro features are added later, payment will be handled only through the Apple App Store.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">How is my data handled?</p>
+        <p class="a">There is no sign-up, no server storage, no ads and no tracking; all records stay on your device. Location is used only for nearest-station lookup (on-device only), your current neighborhood name, and matching a gentle sound to local weather — and is never stored. See the <a href="https://mustoyk2-ctrl.github.io/off-the-line-privacy.html">Privacy Policy</a> for details.</p>
+      </div>
+    </div>
+
+    <footer>© 2026 hakhyoun kim · Mustoy (기막힌스튜디오)</footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.getElementById('sec-ko').classList.toggle('hidden', lang !== 'ko');
+      document.getElementById('sec-en').classList.toggle('hidden', lang !== 'en');
+      document.getElementById('btn-ko').classList.toggle('active', lang === 'ko');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+    if (navigator.language && !navigator.language.startsWith('ko')) {
+      setLang('en');
+    }
+  </script>
+</body>
+</html>

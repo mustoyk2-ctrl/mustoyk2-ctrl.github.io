@@ -1,0 +1,1802 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사장님 10초 광고카드 — 인스타·당근 홍보 이미지 10초 완성</title>
+<meta name="description" content="사진 한 장과 메뉴·혜택 한 줄만 입력하면, 광고감독식 1초 훅 카피와 인스타·당근용 1080×1080 광고 카드 PNG가 10초 만에 완성됩니다. 무료, 설치 없음, 사진은 서버로 전송되지 않아요.">
+<meta name="theme-color" content="#100F0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F2EA" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://mustoyk2-ctrl.github.io/adcard/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="사장님 10초 광고카드">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="사장님 10초 광고카드 — 인스타·당근 홍보 이미지 10초 완성">
+<meta property="og:description" content="동네 사장님이 사진 올리고 메뉴·혜택 한 줄만 치면, 광고감독식 1초 훅 카피 + 인스타·당근용 1080×1080 정사각형 카드 PNG를 10초 만에 완성! 무료, 설치 없음.">
+<meta property="og:url" content="https://mustoyk2-ctrl.github.io/adcard/">
+<meta property="og:image" content="https://mustoyk2-ctrl.github.io/adcard/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="사장님 10초 광고카드 — 인스타·당근 홍보 이미지 10초 완성">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="사장님 10초 광고카드 — 인스타·당근 홍보 이미지 10초 완성">
+<meta name="twitter:description" content="사진 한 장 + 한 줄이면, 광고감독식 1초 훅 카피 + 인스타·당근용 1080×1080 광고 카드가 10초 만에 완성. 무료.">
+<meta name="twitter:image" content="https://mustoyk2-ctrl.github.io/adcard/og-image.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #100F0D;
+    --bg-soft: #151410;
+    --surface: #1B1A16;
+    --surface-2: #24221C;
+    --surface-3: #2E2B23;
+    --line: rgba(244, 238, 226, .11);
+    --line-strong: rgba(244, 238, 226, .24);
+    --ink: #F5F0E5;
+    --sub: #B9B1A0;
+    --mute: #8E8678;
+    --accent: #E8A838;
+    --accent-soft: rgba(232, 168, 56, .14);
+    --accent-ink: #1B1205;
+    --danger: #E4573F;
+    --ok: #63C08A;
+    --shadow: 0 18px 50px rgba(0, 0, 0, .45);
+    --radius: 20px;
+    --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      color-scheme: light;
+      --bg: #F5F1E8;
+      --bg-soft: #EFEADF;
+      --surface: #FFFFFF;
+      --surface-2: #F3EEE4;
+      --surface-3: #E9E2D4;
+      --line: rgba(34, 26, 16, .12);
+      --line-strong: rgba(34, 26, 16, .26);
+      --ink: #1E1811;
+      --sub: #5E564A;
+      --mute: #857C6D;
+      --accent: #B8680E;
+      --accent-soft: rgba(184, 104, 14, .12);
+      --accent-ink: #FFF8EA;
+      --danger: #C2402C;
+      --ok: #1E8A5A;
+      --shadow: 0 18px 50px rgba(60, 45, 20, .16);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 500px at 78% -10%, var(--accent-soft), transparent 62%),
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    letter-spacing: -0.01em;
+  }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  /* ───────── Top bar ───────── */
+  .top {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 18px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-mark {
+    flex: 0 0 auto;
+    width: 44px; height: 44px;
+    border-radius: 13px;
+    display: grid; place-items: center;
+    background: linear-gradient(150deg, var(--accent), #C97E18);
+    color: var(--accent-ink);
+    font-weight: 900; font-size: 18px; letter-spacing: -0.04em;
+    box-shadow: 0 6px 18px rgba(232, 168, 56, .28);
+  }
+  .brand h1 { margin: 0; font-size: clamp(18px, 3.6vw, 22px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+  .brand p { margin: 2px 0 0; color: var(--sub); font-size: 12.5px; line-height: 1.35; }
+  .free-chip {
+    flex: 0 0 auto;
+    font-size: 12px; font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    color: var(--sub);
+    background: var(--surface);
+    white-space: nowrap;
+  }
+
+  /* ───────── Layout ───────── */
+  .app {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 8px 14px 30px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  /* ───────── Stage (preview) ───────── */
+  .stage {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 2px 12px;
+    margin: 0 -2px;
+  }
+  .stage-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px;
+    margin: 0 2px 8px;
+    font-size: 12px; color: var(--sub);
+  }
+  .stage-head .label { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; letter-spacing: 0.01em; }
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 22%, transparent);
+  }
+  .dim-chip {
+    font-size: 11.5px; font-weight: 700;
+    color: var(--sub);
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .canvas-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 2px;
+  }
+  #card {
+    display: block;
+    width: auto; height: auto;
+    max-width: 100%;
+    max-height: min(31vh, 340px);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    background: #14120F;
+  }
+
+  /* ───────── Panel ───────── */
+  .panel { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 14px 16px;
+  }
+  .step-head {
+    display: flex; align-items: baseline; gap: 8px;
+    margin-bottom: 11px;
+  }
+  .step-no {
+    flex: 0 0 auto;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 7px;
+    border-radius: 6px;
+  }
+  .step-head h2 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+  .step-head .aside { margin-left: auto; font-size: 11.5px; color: var(--mute); text-align: right; }
+
+  .hint { margin: 8px 2px 0; font-size: 12px; color: var(--mute); line-height: 1.45; }
+
+  /* Presets */
+  .preset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .preset {
+    display: flex; align-items: center; gap: 8px;
+    padding: 11px 12px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-weight: 700; font-size: 13.5px;
+    text-align: left;
+    transition: border-color .15s, background .15s, transform .1s;
+    min-height: 46px;
+  }
+  .preset:active { transform: scale(.98); }
+  .preset .emo { font-size: 17px; line-height: 1; }
+  .preset[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* Fields */
+  .fields { display: grid; gap: 10px; }
+  .field { display: grid; gap: 5px; }
+  .field > span { font-size: 12px; font-weight: 700; color: var(--sub); padding-left: 2px; }
+  .input, .textarea {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 12px;
+    color: var(--ink);
+    font-size: 14.5px;
+    line-height: 1.45;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .textarea { resize: vertical; min-height: 62px; }
+  .input::placeholder, .textarea::placeholder { color: var(--mute); opacity: .85; }
+  .input:focus, .textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* Hook styles */
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--sub);
+    font-size: 13px; font-weight: 700;
+    transition: all .15s;
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-hook {
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--ink);
+    font-size: 15.5px; font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: transform .1s, background .15s;
+  }
+  .btn-hook:active { transform: scale(.985); }
+  .btn-hook .bolt { font-size: 17px; }
+
+  /* Background: photo + themes */
+  .photo-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 14px; font-weight: 700;
+    transition: transform .1s, border-color .15s, background .15s;
+  }
+  .btn:active { transform: scale(.985); }
+  .btn.primary {
+    background: linear-gradient(160deg, var(--accent), #D28E22);
+    border-color: transparent;
+    color: var(--accent-ink);
+    box-shadow: 0 8px 22px rgba(232, 168, 56, .26);
+  }
+  .btn.ghost { background: transparent; }
+  .btn.big { width: 100%; padding: 14px 16px; font-size: 15.5px; border-radius: 14px; }
+  .btn.small { padding: 7px 10px; font-size: 12.5px; border-radius: 9px; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .photo-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12.5px; color: var(--sub);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    padding: 6px 10px;
+    border-radius: 10px;
+    max-width: 100%;
+  }
+  .photo-chip img { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; }
+  .photo-chip .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; }
+
+  .theme-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  .theme-btn {
+    padding: 0;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--surface-2);
+    overflow: hidden;
+    text-align: center;
+    transition: border-color .15s, transform .1s;
+  }
+  .theme-btn:active { transform: scale(.97); }
+  .theme-btn[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .theme-swatch { display: block; height: 42px; }
+  .theme-name { display: block; padding: 6px 4px 7px; font-size: 11.5px; font-weight: 700; color: var(--sub); line-height: 1.25; }
+  .theme-btn[aria-pressed="true"] .theme-name { color: var(--ink); }
+
+  /* Ratio segmented */
+  .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .seg-btn {
+    padding: 10px 6px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--sub);
+    display: grid; gap: 1px;
+    text-align: center;
+    font-size: 12.5px; font-weight: 800;
+    line-height: 1.25;
+  }
+  .seg-btn small { font-size: 10.5px; font-weight: 600; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .seg-btn[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  .seg-btn[aria-pressed="true"] small { color: var(--sub); }
+
+  .sliders { display: grid; gap: 14px; margin-top: 14px; }
+  .slider-row { display: grid; gap: 6px; }
+  .slider-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; font-weight: 700; color: var(--sub); }
+  .slider-top output { font-size: 12px; color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 800; }
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 30px; background: transparent; margin: 0;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px; border-radius: 999px; background: var(--surface-3);
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 24px; height: 24px; margin-top: -9px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--surface);
+    box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  }
+  input[type="range"]::-moz-range-track { height: 6px; border-radius: 999px; background: var(--surface-3); }
+  input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface); }
+  input[type="range"]:disabled { opacity: .38; }
+  input[type="range"]:disabled::-webkit-slider-thumb { background: var(--mute); }
+
+  /* Pro + save */
+  .switch-row {
+    width: 100%;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 13px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    text-align: left;
+  }
+  .switch-copy { display: grid; gap: 2px; min-width: 0; }
+  .switch-copy strong { font-size: 14px; font-weight: 800; }
+  .switch-copy small { font-size: 11.5px; color: var(--mute); line-height: 1.35; }
+  .switch {
+    flex: 0 0 auto;
+    position: relative;
+    width: 48px; height: 28px;
+    border-radius: 999px;
+    background: var(--surface-3);
+    border: 1px solid var(--line-strong);
+    transition: background .18s;
+  }
+  .switch::after {
+    content: "";
+    position: absolute; top: 2px; left: 2px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--ink);
+    transition: transform .18s, background .18s;
+  }
+  .switch-row[aria-checked="true"] .switch { background: var(--accent); border-color: var(--accent); }
+  .switch-row[aria-checked="true"] .switch::after { transform: translateX(20px); background: var(--accent-ink); }
+
+  .save-actions { display: grid; gap: 8px; margin-top: 12px; }
+  .caption-box {
+    width: 100%;
+    margin-top: 10px;
+    min-height: 128px;
+    background: var(--surface-2);
+    border: 1px dashed var(--line-strong);
+    border-radius: 13px;
+    padding: 12px;
+    color: var(--ink);
+    font-size: 13.5px;
+    line-height: 1.55;
+    resize: vertical;
+  }
+
+  /* Credits */
+  .credits {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 6px 18px 34px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px;
+    font-size: 12.5px; color: var(--mute);
+  }
+  .credits a {
+    color: var(--sub);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+    padding: 1px 2px;
+  }
+  .credits a:hover { color: var(--accent); border-color: var(--accent); }
+  .credits .dot { opacity: .5; }
+  .credits .studio { font-weight: 800; color: var(--sub); }
+
+  /* Modal */
+  .modal {
+    position: fixed; inset: 0; z-index: 100;
+    display: grid; place-items: center;
+    padding: 18px;
+    background: rgba(6, 5, 4, .66);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .modal[hidden] { display: none; }
+  .modal-card {
+    width: 100%; max-width: 380px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 24px;
+    padding: 24px 20px 20px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+    animation: pop .22s ease-out;
+  }
+  @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+  .pro-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 900; letter-spacing: .1em;
+    padding: 4px 9px; border-radius: 7px;
+    background: linear-gradient(140deg, var(--accent), #D28E22);
+    color: var(--accent-ink);
+  }
+  .modal-card h2 { margin: 12px 0 8px; font-size: 20px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; }
+  .modal-card p { margin: 0 0 14px; color: var(--sub); font-size: 13.5px; line-height: 1.55; }
+  .modal-card ul { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 13px; color: var(--sub); }
+  .modal-card li::before { content: "✓ "; color: var(--accent); font-weight: 800; }
+  .modal-form { display: grid; gap: 8px; }
+  .modal-note { margin: 10px 2px 0; font-size: 11.5px; color: var(--mute); line-height: 1.45; }
+  .modal-close {
+    margin-top: 10px; width: 100%;
+    background: transparent; border: 0; color: var(--mute);
+    font-size: 13px; font-weight: 700; padding: 10px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%; bottom: 22px;
+    transform: translate(-50%, 18px);
+    z-index: 200;
+    max-width: min(92vw, 460px);
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 13.5px; font-weight: 700;
+    text-align: center;
+    box-shadow: 0 14px 40px rgba(0,0,0,.4);
+    opacity: 0; pointer-events: none;
+    transition: opacity .22s, transform .22s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ───────── Desktop 2-column ───────── */
+  @media (min-width: 960px) {
+    .top { padding: 28px 28px 14px; }
+    .app {
+      grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+      gap: 30px;
+      padding: 10px 28px 40px;
+      align-items: start;
+    }
+    .panel { grid-column: 1; grid-row: 1; }
+    .stage {
+      grid-column: 2; grid-row: 1;
+      position: sticky;
+      top: 26px;
+      z-index: 1;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .stage-head { margin: 0 4px 12px; font-size: 13px; }
+    .canvas-wrap {
+      padding: 26px;
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(600px 300px at 80% 0%, var(--accent-soft), transparent 70%),
+        var(--bg-soft);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.03);
+    }
+    #card { max-height: calc(100vh - 190px); border-radius: 18px; }
+    .card { padding: 20px 20px 20px; }
+  }
+  @media (min-width: 1180px) {
+    .app { grid-template-columns: minmax(0, 500px) minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">10</span>
+    <div>
+      <h1>사장님 10초 광고카드</h1>
+      <p>사진 한 장 + 한 줄이면, 광고감독식 1초 훅 카드 완성</p>
+    </div>
+  </div>
+  <span class="free-chip">무료 · 설치 없음</span>
+</header>
+
+<main class="app">
+  <!-- 실시간 미리보기 -->
+  <section class="stage" aria-label="광고카드 실시간 미리보기">
+    <div class="stage-head">
+      <span class="label"><span class="live-dot" aria-hidden="true"></span>실시간 1080px 미리보기</span>
+      <span class="dim-chip" id="dimLabel">1080 × 1080 px · PNG</span>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="card" width="1080" height="1080" aria-label="광고카드 미리보기 캔버스">광고카드 미리보기</canvas>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="광고카드 만들기">
+
+    <!-- STEP 1 업종 프리셋 -->
+    <div class="card">
+      <div class="step-head">
+        <span class="step-no">STEP 1</span>
+        <h2>업종 고르면 예시로 채워져요</h2>
+        <span class="aside">탭 1번</span>
+      </div>
+      <div class="preset-grid" id="presetGrid" role="group" aria-label="업종 프리셋 6종"></div>
+      <p class="hint">예시가 채워진 뒤 가게 이름과 혜택만 내 것으로 바꾸면 끝.</p>
+    </div>
+
+    <!-- STEP 2 가게 정보 -->
+    <div class="card">
+      <div class="step-head">
+        <span class="step-no">STEP 2</span>
+        <h2>가게 정보</h2>
+      </div>
+      <div class="fields">
+        <label class="field">
+          <span>가게 이름</span>
+          <input class="input" id="storeIn" type="text" autocomplete="organization" placeholder="예: 모퉁이 커피">
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>위치 · 동네</span>
+            <input class="input" id="locIn" type="text" placeholder="예: 하남 미사 · 미사역 2분">
+          </label>
+          <label class="field">
+            <span>전화 · 인스타</span>
+            <input class="input" id="contactIn" type="text" placeholder="예: 0507-1234-5678">
+          </label>
+        </div>
+        <label class="field">
+          <span>메뉴 · 혜택 한 줄</span>
+          <textarea class="textarea" id="offerIn" rows="2" placeholder="예: 오늘 구운 말차 휘낭시에 + 아메리카노 5,900원"></textarea>
+        </label>
+      </div>
+    </div>
+
+    <!-- STEP 3 훅 카피 -->
+    <div class="card">
+      <div class="step-head">
+        <span class="step-no">STEP 3</span>
+        <h2>광고감독식 1초 훅 카피</h2>
+      </div>
+      <div class="chips" id="styleChips" role="group" aria-label="훅 카피 스타일 5가지"></div>
+      <button class="btn-hook" id="btnHook" type="button">
+        <span class="bolt" aria-hidden="true">⚡</span> 1초 훅 카피 뽑기 <span class="sr-only">(스타일 순환)</span>
+      </button>
+      <div class="fields" style="margin-top: 12px;">
+        <label class="field">
+          <span>메인 헤드라인 (1초에 꽂히는 한 문장)</span>
+          <textarea class="textarea" id="headIn" rows="2" placeholder="예: 오늘 다 나가면 끝입니다"></textarea>
+        </label>
+        <label class="field">
+          <span>서브 한 줄</span>
+          <textarea class="textarea" id="subIn" rows="2" placeholder="예: 오늘 구운 말차 휘낭시에 + 아메리카노 5,900원"></textarea>
+        </label>
+        <label class="field">
+          <span>강조 배지</span>
+          <input class="input" id="badgeIn" type="text" placeholder="예: 오늘만 20% · 선착순 30명">
+        </label>
+      </div>
+      <p class="hint">버튼을 누를 때마다 <b>한정·마감 → 가격·혜택 → 호기심·반전 → 동네 공감 → 후기·신뢰</b> 순서로 다른 문장이 나와요. 마음에 드는 문장은 직접 고쳐도 됩니다.</p>
+    </div>
+
+    <!-- STEP 4 배경 -->
+    <div class="card">
+      <div class="step-head">
+        <span class="step-no">STEP 4</span>
+        <h2>배경 — 내 사진 또는 스튜디오 테마</h2>
+      </div>
+      <div class="photo-row">
+        <button class="btn" id="btnPhoto" type="button">📷 사진 올리기</button>
+        <input class="sr-only" id="fileInput" type="file" accept="image/*" aria-label="배경 사진 파일 선택">
+        <span id="photoInfo" hidden></span>
+      </div>
+      <p class="hint">사진은 서버로 전송되지 않고 이 기기(브라우저) 안에서만 처리됩니다.</p>
+      <div class="theme-grid" id="themeGrid" role="group" aria-label="스튜디오 컬러 테마 6종"></div>
+    </div>
+
+    <!-- STEP 5 비율 · 글자 -->
+    <div class="card">
+      <div class="step-head">
+        <span class="step-no">STEP 5</span>
+        <h2>비율 · 글자 위치</h2>
+      </div>
+      <div class="seg" id="ratioSeg" role="group" aria-label="이미지 비율">
+        <button class="seg-btn" type="button" data-ratio="1:1" aria-pressed="true">1:1 인스타·당근<small>1080×1080</small></button>
+        <button class="seg-btn" type="button" data-ratio="4:5" aria-pressed="false">4:5 인스타 피드<small>1080×1350</small></button>
+        <button class="seg-btn" type="button" data-ratio="9:16" aria-pressed="false">9:16 릴스·스토리<small>1080×1920</small></button>
+      </div>
+      <div class="sliders">
+        <div class="slider-row">
+          <div class="slider-top">
+            <label for="posRange">텍스트 위치</label>
+            <output id="posOut" for="posRange">38%</output>
+          </div>
+          <input id="posRange" type="range" min="0" max="100" step="1" value="38">
+        </div>
+        <div class="slider-row">
+          <div class="slider-top">
+            <label for="overlayRange">어두운 오버레이 (사진 위 글자 가독성)</label>
+            <output id="overlayOut" for="overlayRange">40%</output>
+          </div>
+          <input id="overlayRange" type="range" min="0" max="80" step="1" value="40" disabled>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 6 Pro + 저장 -->
+    <div class="card">
+      <div class="step-head">
+        <span class="step-no">STEP 6</span>
+        <h2>저장 &amp; 캡션 복사</h2>
+      </div>
+
+      <button class="switch-row" id="proToggle" type="button" role="switch" aria-checked="false">
+        <span class="switch-copy">
+          <strong>워터마크 제거 (Pro 미리보기)</strong>
+          <small>무료 카드 하단에는 작은 <b>10초광고카드 · 기막힌스튜디오</b> 워터마크가 붙습니다.</small>
+        </span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+
+      <div class="save-actions">
+        <button class="btn primary big" id="btnDownload" type="button">⬇ PNG 고화질 저장</button>
+        <button class="btn ghost big" id="btnCopy" type="button">📋 인스타·당근 본문 캡션 복사</button>
+      </div>
+      <label class="sr-only" for="caption">인스타·당근 캡션</label>
+      <textarea class="caption-box" id="caption" readonly spellcheck="false" aria-label="인스타·당근 캡션"></textarea>
+      <p class="hint">캡션 칸을 길게 눌러도 복사할 수 있어요. 해시태그 6개가 자동으로 붙습니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="credits">
+  <span class="studio">기막힌스튜디오</span><span class="dot">·</span>
+  <a href="https://apps.apple.com/kr/app/id6849764910" target="_blank" rel="noopener">10초견적서</a><span class="dot">·</span>
+  <a href="https://mustoyk2-ctrl.github.io/split/" target="_blank" rel="noopener">1초모임정산</a><span class="dot">·</span>
+  <a href="https://apps.apple.com/kr/app/id6849413687" target="_blank" rel="noopener">루틴픽셀</a>
+</footer>
+
+<!-- Pro 사전 알림 모달 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-card">
+    <span class="pro-tag">PRO</span>
+    <h2 id="modalTitle">월 4,900원 Pro 구독 오픈 준비 중</h2>
+    <p>사전 알림 신청 시 <b>첫 달 무료!</b> 지금은 결제가 진행되지 않아요.</p>
+    <ul>
+      <li>카드 하단 워터마크 제거</li>
+      <li>업종별 프리미엄 카드 템플릿</li>
+      <li>1초 훅 카피 무제한 + 예약 발행 문구</li>
+    </ul>
+    <form class="modal-form" id="notifyForm" novalidate>
+      <label class="sr-only" for="emailIn">사전 알림 받을 이메일</label>
+      <input class="input" id="emailIn" type="email" inputmode="email" autocomplete="email" placeholder="이메일 주소 (예: boss@cafe.kr)">
+      <button class="btn primary big" id="btnNotify" type="submit">사전 알림 신청하고 워터마크 미리 보기</button>
+    </form>
+    <p class="modal-note">이메일은 이 브라우저에만 저장되며, 언제든 지울 수 있어요. 사전 알림 신청만으로는 결제되지 않습니다.</p>
+    <button class="modal-close" id="btnCloseModal" type="button">닫기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ───────────── 상수 & 데이터 ───────────── */
+  var PAD = 84;
+  var RATIOS = {
+    '1:1': { w: 1080, h: 1080, label: '1:1 인스타·당근' },
+    '4:5': { w: 1080, h: 1350, label: '4:5 인스타 피드' },
+    '9:16': { w: 1080, h: 1920, label: '9:16 릴스·스토리' }
+  };
+  var FONT = '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif';
+  var WATERMARK = '10초광고카드 · 기막힌스튜디오';
+
+  var STYLE_NAMES = ['한정·마감형', '가격·혜택형', '호기심·반전형', '동네 공감형', '후기·신뢰형'];
+
+  var THEMES = {
+    espresso: {
+      name: '다크 에스프레소',
+      css: 'linear-gradient(155deg, #3A2417 0%, #1C120D 55%, #0C0907 100%)',
+      stops: [[0, '#3A2417'], [0.55, '#1C120D'], [1, '#0C0907']],
+      ink: '#F7F0E3', sub: 'rgba(247,240,227,.84)',
+      accent: '#E8A838', accentInk: '#1C120D',
+      frame: 'rgba(247,240,227,.16)', glow: 'rgba(232,168,56,.22)'
+    },
+    cream: {
+      name: '미니멀 크림',
+      css: 'linear-gradient(155deg, #FBF7EF 0%, #F0E7D6 60%, #E4D7C1 100%)',
+      stops: [[0, '#FBF7EF'], [0.6, '#F0E7D6'], [1, '#E4D7C1']],
+      ink: '#231C15', sub: 'rgba(35,28,21,.78)',
+      accent: '#B8562F', accentInk: '#FFF9F0',
+      frame: 'rgba(35,28,21,.15)', glow: 'rgba(184,86,47,.15)'
+    },
+    forest: {
+      name: '딥 포레스트',
+      css: 'linear-gradient(155deg, #1D4132 0%, #0F2A20 55%, #07150F 100%)',
+      stops: [[0, '#1D4132'], [0.55, '#0F2A20'], [1, '#07150F']],
+      ink: '#F1F6EF', sub: 'rgba(241,246,239,.84)',
+      accent: '#B9E3A8', accentInk: '#0E2418',
+      frame: 'rgba(241,246,239,.16)', glow: 'rgba(185,227,168,.18)'
+    },
+    coral: {
+      name: '코랄 팝',
+      css: 'linear-gradient(155deg, #FF8A6E 0%, #FF6A5A 50%, #D83A33 100%)',
+      stops: [[0, '#FF8A6E'], [0.5, '#FF6A5A'], [1, '#D83A33']],
+      ink: '#FFF9F3', sub: 'rgba(255,249,243,.92)',
+      accent: '#FFE066', accentInk: '#3A120E',
+      frame: 'rgba(255,249,243,.3)', glow: 'rgba(255,224,102,.24)'
+    },
+    navy: {
+      name: '네이비 골드',
+      css: 'linear-gradient(155deg, #1B355E 0%, #0E2140 55%, #07101F 100%)',
+      stops: [[0, '#1B355E'], [0.55, '#0E2140'], [1, '#07101F']],
+      ink: '#F8F3E4', sub: 'rgba(248,243,228,.82)',
+      accent: '#D9B25F', accentInk: '#1B1404',
+      frame: 'rgba(217,178,95,.34)', glow: 'rgba(217,178,95,.17)'
+    },
+    slate: {
+      name: '슬레이트 모노',
+      css: 'linear-gradient(155deg, #3C424B 0%, #25292F 55%, #14161A 100%)',
+      stops: [[0, '#3C424B'], [0.55, '#25292F'], [1, '#14161A']],
+      ink: '#F4F5F7', sub: 'rgba(244,245,247,.82)',
+      accent: '#FFFFFF', accentInk: '#14161A',
+      frame: 'rgba(244,245,247,.18)', glow: 'rgba(255,255,255,.1)'
+    }
+  };
+
+  /* 업종 프리셋 6종 — 각 스타일 2가지 문장 */
+  var PRESETS = [
+    {
+      key: 'cafe', label: '카페·디저트', emoji: '☕', theme: 'espresso',
+      store: '모퉁이 커피', location: '하남 미사 · 미사역 2분',
+      contact: '0507-1234-5678 · @corner_coffee',
+      offer: '오늘 구운 말차 휘낭시에 + 아메리카노 5,900원',
+      tags: ['#하남카페', '#미사카페', '#하남디저트', '#카페추천', '#오늘의디저트', '#인스타카페'],
+      hooks: [
+        [
+          function (c) { return { h: '오늘 다 나가면 끝입니다', s: c.offer + ' — 갓 구운 만큼만 준비했어요', b: '오늘만 · 선착순 30잔' }; },
+          function (c) { return { h: '하루 20개만 굽습니다', s: c.offer, b: '오픈 3시간 마감 각' }; }
+        ],
+        [
+          function (c) { return { h: '커피 값에 디저트까지', s: c.offer, b: '세트 5,900원' }; },
+          function (c) { return { h: '오늘의 세트, 5,900원', s: c.offer + ' — 단품 대비 3,000원 절약', b: '오늘만 이 가격' }; }
+        ],
+        [
+          function (c) { return { h: '왜 오후 3시만 되면 줄 설까요?', s: '갓 구운 말차 휘낭시에가 나오는 시간 — ' + c.offer, b: '3PM 갓 구운 시간' }; },
+          function (c) { return { h: '커피는 아메리카노, 디저트는 이겁니다', s: c.offer, b: '오늘의 추천' }; }
+        ],
+        [
+          function (c) { return { h: '미사역 2분, 퇴근길에 들르는 커피집', s: c.offer, b: '퇴근길 5시~8시' }; },
+          function (c) { return { h: '동네에 이런 카페 있었으면 했어요', s: c.store + ' — ' + c.offer, b: '미사 주민 환영' }; }
+        ],
+        [
+          function (c) { return { h: '단골 재방문 1위, 이유는 맛입니다', s: '"서울 안 가도 될 정도" — 단골 한 줄 평 · ' + c.offer, b: '★ 4.9 · 재방문 1위' }; },
+          function (c) { return { h: '매일 아침 직접 굽는 동네 카페', s: c.offer, b: '직접 굽는 집' }; }
+        ]
+      ]
+    },
+    {
+      key: 'restaurant', label: '식당·고기집', emoji: '🥩', theme: 'coral',
+      store: '숯불 한판', location: '하남 미사 · 미사역 5분',
+      contact: '0507-2345-6789 · @hanpan_bbq',
+      offer: '삼겹살 300g + 껍데기 + 냉면 1인분 19,900원',
+      tags: ['#하남고기집', '#미사맛집', '#하남맛집', '#숯불구이', '#삼겹살', '#미사역맛집'],
+      hooks: [
+        [
+          function (c) { return { h: '오늘 밤 30인분만 준비했습니다', s: c.offer, b: '오늘만 · 선착순 30인분' }; },
+          function (c) { return { h: '이 가격은 이번 주까지만', s: c.offer, b: '주말 예약 마감 임박' }; }
+        ],
+        [
+          function (c) { return { h: '삼겹살 300g + 냉면 19,900원', s: '삼겹살 300g + 껍데기 + 냉면 1인분 — 2인 이상 주문 시', b: '1인 19,900원' }; },
+          function (c) { return { h: '고기 값에 냉면까지 서비스', s: c.offer, b: '세트 19,900원' }; }
+        ],
+        [
+          function (c) { return { h: '고기집인데 냉면을 더 정성껏 만듭니다', s: c.offer, b: '냉면 맛집 인정' }; },
+          function (c) { return { h: '왜 숯불 앞에서 다들 말수가 없을까요', s: '첫 점은 그냥 먹어보세요 — ' + c.offer, b: '첫 방문 추천' }; }
+        ],
+        [
+          function (c) { return { h: '미사에 밤 11시까지 여는 고기집', s: c.offer, b: '밤 11시까지' }; },
+          function (c) { return { h: '회식은 여기서, 다음 날 후회 없이', s: c.store + ' — ' + c.offer, b: '단체석 OK' }; }
+        ],
+        [
+          function (c) { return { h: '재방문율 1위, 사장님이 직접 굽는 집', s: '"고기도 맛있지만 냉면이 미쳤다" — 손님 한 줄 평 · ' + c.offer, b: '★ 4.8 · 재방문 1위' }; },
+          function (c) { return { h: '국내산 암돼지, 매일 아침 손질합니다', s: c.offer, b: '국내산 · 당일 손질' }; }
+        ]
+      ]
+    },
+    {
+      key: 'salon', label: '미용실·네일', emoji: '💇', theme: 'cream',
+      store: '살롱 무드', location: '하남 미사 · 미사역 5분',
+      contact: '0507-3456-7890 · @salon_mood',
+      offer: '첫 방문 시술 30% 할인 · 시술 전후 사진 상담',
+      tags: ['#하남미용실', '#미사미용실', '#하남네일', '#미사네일', '#미용실추천', '#네일아트'],
+      hooks: [
+        [
+          function (c) { return { h: '이번 달 예약 4자리 남았습니다', s: c.offer, b: '선착순 10명 · 30%' }; },
+          function (c) { return { h: '첫 방문 30%는 이번 주까지', s: c.offer, b: '이번 주 마감' }; }
+        ],
+        [
+          function (c) { return { h: '첫 방문 시술 30% 할인', s: '가격표 그대로, 첫 방문만 30% — ' + c.offer, b: '첫 방문 30%' }; },
+          function (c) { return { h: '의자 한 번 앉으면 가격표 그대로', s: c.offer + ' · 숨은 추가금 0원', b: '추가금 0원' }; }
+        ],
+        [
+          function (c) { return { h: '같은 시술인데 결과가 다른 이유', s: '얼굴형·모발 상태부터 보는 1:1 상담 — ' + c.offer, b: '1:1 맞춤 상담' }; },
+          function (c) { return { h: '머리 자르기 전에 사진부터 보여드립니다', s: c.offer, b: '시술 전후 사진 공개' }; }
+        ],
+        [
+          function (c) { return { h: '미사 여성분들이 다시 찾는 살롱', s: c.store + ' — ' + c.offer, b: '미사 주민 추천' }; },
+          function (c) { return { h: '퇴근 후 8시, 미사역 5분 살롱', s: c.offer, b: '야간 예약 가능' }; }
+        ],
+        [
+          function (c) { return { h: '시술 전후 사진 100% 공개합니다', s: '"원하는 느낌을 처음으로 정확히 받았어요" — 고객 한 줄 평 · ' + c.offer, b: '★ 4.9 · 재방문 98%' }; },
+          function (c) { return { h: '10년 경력 디자이너가 직접 상담', s: c.offer, b: '경력 10년 · 담당제' }; }
+        ]
+      ]
+    },
+    {
+      key: 'fitness', label: '헬스·필라테스', emoji: '💪', theme: 'forest',
+      store: '바디 브릿지 필라테스', location: '하남 미사 · 미사역 3분',
+      contact: '0507-4567-8901 · @body_bridge',
+      offer: '첫 1:1 체험 10,000원 · 4주 등록 시 체험비 전액 환급',
+      tags: ['#하남필라테스', '#미사필라테스', '#하남헬스', '#미사헬스', '#필라테스추천', '#자세교정'],
+      hooks: [
+        [
+          function (c) { return { h: '이번 달 체험 자리 6개 남았습니다', s: c.offer, b: '이번 달 6자리' }; },
+          function (c) { return { h: '신규 등록 8명만 받습니다', s: c.offer, b: '선착순 8명' }; }
+        ],
+        [
+          function (c) { return { h: '첫 1:1 체험 10,000원', s: '4주 등록하면 체험비 전액 환급 — ' + c.offer, b: '체험 10,000원' }; },
+          function (c) { return { h: '등록하면 체험비 0원', s: c.offer, b: '환급 보장' }; }
+        ],
+        [
+          function (c) { return { h: '운동 3개월, 왜 배는 안 빠졌을까요', s: '자세부터 무너져 있었다면 — ' + c.offer, b: '체형 진단 무료' }; },
+          function (c) { return { h: '10분만 해봐도 아침이 달라집니다', s: c.offer, b: '10분 체험' }; }
+        ],
+        [
+          function (c) { return { h: '미사 직장인 목·허리, 먼저 풀어보세요', s: c.store + ' — ' + c.offer, b: '미사역 3분' }; },
+          function (c) { return { h: '점심시간 40분, 미사역 앞 필라테스', s: c.offer, b: '점심반 모집' }; }
+        ],
+        [
+          function (c) { return { h: '체험 후 90%가 등록합니다', s: '"허리가 편해진 걸 2주 만에 느꼈어요" — 수강생 한 줄 평 · ' + c.offer, b: '★ 4.9 · 재등록 90%' }; },
+          function (c) { return { h: '자격증 강사 1:1 담당, 최대 4명 소수반', s: c.offer, b: '소수 정예 4명' }; }
+        ]
+      ]
+    },
+    {
+      key: 'academy', label: '학원·공방', emoji: '🎨', theme: 'navy',
+      store: '한뼘 공방', location: '하남 미사 · 미사역 도보 5분',
+      contact: '0507-5678-9012 · @hanppyum_studio',
+      offer: '도자기 원데이 클래스 2시간 39,000원 · 첫 수업 10% 할인',
+      tags: ['#하남공방', '#미사공방', '#도자기원데이', '#하남원데이클래스', '#커플데이트', '#주말취미'],
+      hooks: [
+        [
+          function (c) { return { h: '이번 주 클래스 6석만 열었습니다', s: c.offer, b: '주말 6석 · 마감 임박' }; },
+          function (c) { return { h: '주말 예약은 오늘까지', s: c.offer, b: '이번 주 예약 마감' }; }
+        ],
+        [
+          function (c) { return { h: '도자기 원데이 2시간 39,000원', s: '흙·물감·소성비·포장까지 포함 — ' + c.offer, b: '첫 수업 10% 할인' }; },
+          function (c) { return { h: '재료비 0원, 2시간 39,000원', s: c.offer, b: '재료비 포함' }; }
+        ],
+        [
+          function (c) { return { h: '내가 만든 그릇으로 밥 먹으면 달라질까요', s: '손으로 만든 그릇만 써보세요 — ' + c.offer, b: '초보도 2시간 완성' }; },
+          function (c) { return { h: '2시간이면 인스타에 올릴 그릇이 나옵니다', s: c.offer, b: '완성작 사진 보장' }; }
+        ],
+        [
+          function (c) { return { h: '주말에 뭐 할까요? 미사에서 2시간', s: c.store + ' — ' + c.offer, b: '미사역 도보 5분' }; },
+          function (c) { return { h: '커플·친구끼리 조용한 미사 공방', s: c.offer, b: '2인 동반 환영' }; }
+        ],
+        [
+          function (c) { return { h: '수강생 만족도 4.9, 재수강 40%', s: '"초보인데도 그럴듯하게 나왔어요" — 수강생 한 줄 평 · ' + c.offer, b: '★ 4.9 · 재수강 40%' }; },
+          function (c) { return { h: '도예 전공 작가가 1:1로 붙어줍니다', s: c.offer, b: '전공 작가 직강' }; }
+        ]
+      ]
+    },
+    {
+      key: 'repair', label: '인테리어·수리', emoji: '🔧', theme: 'slate',
+      store: '안채 수리', location: '하남·송파 출장',
+      contact: '010-0000-0000 · @anche_repair',
+      offer: '방문 견적 무료 · 주방 수전 교체 120,000원부터',
+      tags: ['#하남수리', '#미사수리', '#하남인테리어', '#주방수전교체', '#싱크대수리', '#출장수리'],
+      hooks: [
+        [
+          function (c) { return { h: '이번 주 방문 견적 5건만 받습니다', s: c.offer, b: '이번 주 5건 한정' }; },
+          function (c) { return { h: '이달 말까지 수전 교체 이 가격', s: c.offer, b: '이번 달 마감' }; }
+        ],
+        [
+          function (c) { return { h: '주방 수전 교체 12만원부터', s: '방문 견적 0원, 자재값까지 미리 알려드립니다 — ' + c.offer, b: '방문 견적 무료' }; },
+          function (c) { return { h: '견적은 무료, 추가금은 0원', s: c.offer, b: '추가금 없음' }; }
+        ],
+        [
+          function (c) { return { h: '같은 수리, 견적이 세 번 다르다면', s: '왜 비싼지 이유부터 설명해 드립니다 — ' + c.offer, b: '이유 있는 견적' }; },
+          function (c) { return { h: '물 한 방울 새는 수전, 그냥 두셨나요', s: '지금 잡으면 누수까지 막습니다 — ' + c.offer, b: '누수 무료 점검' }; }
+        ],
+        [
+          function (c) { return { h: '하남·송파, 당일 출장 가능합니다', s: c.store + ' — ' + c.offer, b: '당일 출장' }; },
+          function (c) { return { h: '동네 아파트 10년 살아본 수리공', s: c.offer, b: '미사·하남 전문' }; }
+        ],
+        [
+          function (c) { return { h: '작업 전후 사진 100%, AS 1년', s: '"깔끔하고 시간 약속 정확해요" — 고객 한 줄 평 · ' + c.offer, b: '★ 4.9 · AS 1년' }; },
+          function (c) { return { h: '작업 후 청소까지 해 드립니다', s: c.offer, b: '공과금 추가 0원' }; }
+        ]
+      ]
+    }
+  ];
+
+  /* ───────────── DOM ───────────── */
+  var $ = function (id) { return document.getElementById(id); };
+  var canvas = $('card');
+  var ctx = canvas.getContext('2d');
+  var presetGrid = $('presetGrid');
+  var storeIn = $('storeIn'), locIn = $('locIn'), contactIn = $('contactIn'), offerIn = $('offerIn');
+  var styleChips = $('styleChips'), btnHook = $('btnHook');
+  var headIn = $('headIn'), subIn = $('subIn'), badgeIn = $('badgeIn');
+  var btnPhoto = $('btnPhoto'), fileInput = $('fileInput'), photoInfo = $('photoInfo');
+  var themeGrid = $('themeGrid');
+  var ratioSeg = $('ratioSeg'), posRange = $('posRange'), posOut = $('posOut');
+  var overlayRange = $('overlayRange'), overlayOut = $('overlayOut');
+  var proToggle = $('proToggle');
+  var btnDownload = $('btnDownload'), btnCopy = $('btnCopy'), captionEl = $('caption');
+  var modal = $('modal'), notifyForm = $('notifyForm'), emailIn = $('emailIn'), btnCloseModal = $('btnCloseModal');
+  var toastEl = $('toast');
+  var dimLabel = $('dimLabel');
+
+  /* ───────────── 상태 ───────────── */
+  var state = {
+    presetIdx: 0,
+    styleIdx: 0,
+    variantIdx: [0, 0, 0, 0, 0],
+    ratio: '1:1',
+    themeKey: 'espresso',
+    bgMode: 'theme', // 'theme' | 'photo'
+    photo: null,
+    photoName: '',
+    overlay: 40,
+    pos: 38,
+    pro: false,
+    lastOffer: ''
+  };
+
+  /* ───────────── 작은 유틸 ───────────── */
+  var toastTimer = null;
+  function toast(msg, ms) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, ms || 2400);
+  }
+
+  function safeGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function safeSet(key, val) {
+    try { localStorage.setItem(key, val); return true; } catch (e) { return false; }
+  }
+
+  function roundRect(c, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+
+  function setFont(c, weight, size, lsPx) {
+    c.font = weight + ' ' + size + 'px ' + FONT;
+    try { c.letterSpacing = (lsPx || 0) + 'px'; } catch (e) {}
+  }
+
+  /* 한글 줄바꿈 (단어 우선, 단어가 너무 길면 글자 단위로) */
+  function wrapLines(c, text, maxW, maxLines) {
+    var out = [];
+    var paras = String(text == null ? '' : text).replace(/\r/g, '').split('\n');
+    for (var p = 0; p < paras.length; p++) {
+      var para = paras[p].trim();
+      if (!para) { if (out.length) out.push(''); continue; }
+      var words = para.split(/\s+/);
+      var line = '';
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i];
+        var test = line ? line + ' ' + w : w;
+        if (c.measureText(test).width <= maxW) { line = test; continue; }
+        if (line) { out.push(line); line = ''; }
+        if (c.measureText(w).width <= maxW) { line = w; continue; }
+        var chunk = '';
+        var chars = Array.from(w);
+        for (var j = 0; j < chars.length; j++) {
+          if (chunk && c.measureText(chunk + chars[j]).width > maxW) {
+            out.push(chunk);
+            chunk = chars[j];
+          } else {
+            chunk += chars[j];
+          }
+        }
+        line = chunk;
+      }
+      if (line) out.push(line);
+    }
+    if (maxLines && out.length > maxLines) {
+      out = out.slice(0, maxLines);
+      out[maxLines - 1] = out[maxLines - 1].slice(0, Math.max(1, out[maxLines - 1].length - 1)) + '…';
+    }
+    return out.length ? out : [''];
+  }
+
+  /* 노이즈 그레인 패턴 (은은한 필름 질감) */
+  var noisePattern = (function () {
+    var nc = document.createElement('canvas');
+    nc.width = nc.height = 140;
+    var n = nc.getContext('2d');
+    var img = n.createImageData(140, 140);
+    for (var i = 0; i < img.data.length; i += 4) {
+      var v = (Math.random() * 255) | 0;
+      img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+      img.data[i + 3] = 22;
+    }
+    n.putImageData(img, 0, 0);
+    return nc;
+  })();
+
+  /* ───────────── 카드 데이터 ───────────── */
+  function currentPreset() { return PRESETS[state.presetIdx]; }
+
+  function cardData() {
+    return {
+      store: storeIn.value.trim(),
+      location: locIn.value.trim(),
+      contact: contactIn.value.trim(),
+      offer: offerIn.value.trim(),
+      headline: headIn.value.trim(),
+      sub: subIn.value.trim(),
+      badge: badgeIn.value.trim()
+    };
+  }
+
+  /* ───────────── 캔버스 그리기 ───────────── */
+  function drawCover(img, W, H) {
+    var iw = img.naturalWidth || img.width;
+    var ih = img.naturalHeight || img.height;
+    if (!iw || !ih) return;
+    var ir = iw / ih, cr = W / H;
+    var sw, sh, sx, sy;
+    if (ir > cr) { sh = ih; sw = sh * cr; sx = (iw - sw) / 2; sy = 0; }
+    else { sw = iw; sh = sw / cr; sx = 0; sy = (ih - sh) / 2; }
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+  }
+
+  function drawGradient(W, H, t) {
+    var g = ctx.createLinearGradient(0, 0, W * 0.62, H);
+    for (var i = 0; i < t.stops.length; i++) g.addColorStop(t.stops[i][0], t.stops[i][1]);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    // 우상단 은은한 글로우
+    var rg = ctx.createRadialGradient(W * 0.86, H * 0.1, 0, W * 0.86, H * 0.1, W * 0.78);
+    rg.addColorStop(0, t.glow);
+    rg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function drawCard() {
+    var d = cardData();
+    var dim = RATIOS[state.ratio];
+    var W = dim.w, H = dim.h;
+    if (canvas.width !== W || canvas.height !== H) {
+      canvas.width = W; canvas.height = H;
+    }
+    var isPhoto = state.bgMode === 'photo' && state.photo;
+    var theme = THEMES[state.themeKey] || THEMES.espresso;
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+
+    /* 1) 배경 */
+    if (isPhoto) {
+      drawCover(state.photo, W, H);
+      // 어두운 오버레이
+      var ov = Math.max(0, Math.min(80, state.overlay)) / 100;
+      ctx.fillStyle = 'rgba(8,7,6,' + ov.toFixed(3) + ')';
+      ctx.fillRect(0, 0, W, H);
+      // 하단 스크림 (푸터 가독성)
+      var sg = ctx.createLinearGradient(0, H * 0.5, 0, H);
+      sg.addColorStop(0, 'rgba(6,5,4,0)');
+      sg.addColorStop(0.62, 'rgba(6,5,4,.34)');
+      sg.addColorStop(1, 'rgba(6,5,4,.82)');
+      ctx.fillStyle = sg;
+      ctx.fillRect(0, H * 0.5, W, H * 0.5);
+      // 상단 스크림 (배지·상단 텍스트)
+      var tg = ctx.createLinearGradient(0, 0, 0, H * 0.34);
+      tg.addColorStop(0, 'rgba(6,5,4,.4)');
+      tg.addColorStop(1, 'rgba(6,5,4,0)');
+      ctx.fillStyle = tg;
+      ctx.fillRect(0, 0, W, H * 0.34);
+    } else {
+      drawGradient(W, H, theme);
+    }
+
+    /* 2) 그레인 */
+    try {
+      var pat = ctx.createPattern(noisePattern, 'repeat');
+      ctx.save();
+      ctx.globalAlpha = isPhoto ? 0.55 : 0.7;
+      ctx.fillStyle = pat;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    } catch (e) {}
+
+    /* 색상 결정 */
+    var ink = isPhoto ? '#FFFFFF' : theme.ink;
+    var subCol = isPhoto ? 'rgba(255,255,255,.9)' : theme.sub;
+    var accent = isPhoto ? '#FFD24A' : theme.accent;
+    var accentInk = isPhoto ? '#1A1206' : theme.accentInk;
+    var frameCol = isPhoto ? 'rgba(255,255,255,.26)' : theme.frame;
+    var wmCol = isPhoto ? 'rgba(255,255,255,.66)' : theme.sub;
+    var onPhotoShadow = isPhoto;
+
+    /* 3) 얇은 프레임 */
+    var frameInset = W >= 1080 ? 30 : 24;
+    ctx.save();
+    roundRect(ctx, frameInset, frameInset, W - frameInset * 2, H - frameInset * 2, 28);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = frameCol;
+    ctx.stroke();
+    ctx.restore();
+
+    /* 4) 텍스트 블록 레이아웃 */
+    var maxW = W - PAD * 2;
+    var footerTop = H - 236; // 푸터 구분선 위치
+    var topLimit = 112;
+    var zoneBottom = footerTop - 44;
+
+    // 헤드라인 자동 맞춤
+    var headMaxH = (H >= 1500 ? 0.4 : 0.34) * H;
+    var headMaxLines = H >= 1500 ? 4 : 3;
+    var headSize = 124;
+    var headLines, headLH;
+    for (; headSize >= 58; headSize -= 4) {
+      setFont(ctx, 800, headSize, -headSize * 0.025);
+      headLines = wrapLines(ctx, d.headline || '헤드라인을 입력하세요', maxW, 99);
+      headLH = headSize * 1.12;
+      if (headLines.length <= headMaxLines && headLines.length * headLH <= headMaxH) break;
+    }
+    setFont(ctx, 800, headSize, -headSize * 0.025);
+    headLines = wrapLines(ctx, d.headline || '헤드라인을 입력하세요', maxW, headMaxLines);
+
+    // 서브 자동 맞춤
+    var subSize = 46;
+    var subLines, subLH;
+    var subMaxW = Math.round(maxW * 0.94);
+    for (; subSize >= 30; subSize -= 2) {
+      setFont(ctx, 600, subSize, -subSize * 0.01);
+      subLines = wrapLines(ctx, d.sub, subMaxW, 99);
+      subLH = subSize * 1.42;
+      if (subLines.length <= 3) break;
+    }
+    setFont(ctx, 600, subSize, -subSize * 0.01);
+    subLines = d.sub ? wrapLines(ctx, d.sub, subMaxW, 3) : [];
+
+    // 배지
+    var badgeText = d.badge;
+    var badgeSize = 35;
+    var badgePadX = 30;
+    var badgeH = 72;
+    var badgeW = 0;
+    if (badgeText) {
+      setFont(ctx, 800, badgeSize, -0.5);
+      badgeW = ctx.measureText(badgeText).width + badgePadX * 2;
+      if (badgeW > maxW) {
+        badgeSize = 27;
+        setFont(ctx, 800, badgeSize, -0.3);
+        badgeW = Math.min(maxW, ctx.measureText(badgeText).width + badgePadX * 2);
+      }
+    }
+
+    // 블록 높이
+    var accentH = 8, accentW = 68;
+    var gapAfterBar = badgeText ? 24 : 0;
+    var badgeBlockH = badgeText ? badgeH + 30 : 0;
+    var gapAfterHead = subLines.length ? 26 : 0;
+    var headBlockH = headLines.length * headLH;
+    var subBlockH = subLines.length * subLH;
+    var blockH = accentH + gapAfterBar + badgeBlockH + headBlockH + gapAfterHead + subBlockH;
+
+    var t = Math.max(0, Math.min(100, state.pos)) / 100;
+    var free = Math.max(0, zoneBottom - topLimit - blockH);
+    var y = topLimit + free * t;
+
+    ctx.save();
+    if (onPhotoShadow) {
+      ctx.shadowColor = 'rgba(0,0,0,.5)';
+      ctx.shadowBlur = 22;
+      ctx.shadowOffsetY = 5;
+    }
+
+    // 액센트 바
+    ctx.fillStyle = accent;
+    roundRect(ctx, PAD, y, accentW, accentH, 4);
+    ctx.fill();
+    y += accentH + gapAfterBar;
+
+    // 배지 필
+    if (badgeText) {
+      ctx.save();
+      if (onPhotoShadow) { ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 3; }
+      ctx.fillStyle = accent;
+      roundRect(ctx, PAD, y, badgeW, badgeH, badgeH / 2);
+      ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = accentInk;
+      ctx.textBaseline = 'middle';
+      setFont(ctx, 800, badgeSize, -0.5);
+      var bt = badgeText;
+      // 넘치면 말줄임
+      while (ctx.measureText(bt).width > badgeW - badgePadX * 2 && bt.length > 4) bt = bt.slice(0, -2);
+      if (bt !== badgeText && bt.slice(-1) !== '…') bt = bt.slice(0, -1) + '…';
+      ctx.fillText(bt, PAD + badgePadX, y + badgeH / 2 + 1);
+      ctx.textBaseline = 'alphabetic';
+      y += badgeBlockH;
+    }
+
+    // 헤드라인
+    ctx.fillStyle = ink;
+    ctx.textAlign = 'left';
+    setFont(ctx, 800, headSize, -headSize * 0.025);
+    for (var i = 0; i < headLines.length; i++) {
+      var baseline = y + headSize * 0.86 + i * headLH;
+      ctx.fillText(headLines[i], PAD, baseline);
+    }
+    y += headBlockH;
+
+    // 서브
+    if (subLines.length) {
+      y += gapAfterHead;
+      ctx.fillStyle = subCol;
+      setFont(ctx, 600, subSize, -subSize * 0.01);
+      if (onPhotoShadow) { ctx.shadowBlur = 14; ctx.shadowOffsetY = 3; }
+      for (var k = 0; k < subLines.length; k++) {
+        ctx.fillText(subLines[k], PAD, y + subSize * 0.84 + k * subLH);
+      }
+    }
+    ctx.restore(); // shadow 해제
+
+    /* 5) 푸터: 구분선 · 가게명 · 위치/연락처 · 워터마크 */
+    ctx.save();
+    if (onPhotoShadow) {
+      ctx.shadowColor = 'rgba(0,0,0,.55)';
+      ctx.shadowBlur = 16;
+      ctx.shadowOffsetY = 3;
+    }
+
+    // 구분선
+    ctx.beginPath();
+    ctx.moveTo(PAD, footerTop);
+    ctx.lineTo(W - PAD, footerTop);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = isPhoto ? 'rgba(255,255,255,.32)' : frameCol;
+    ctx.stroke();
+
+    // 가게명 (자동 축소)
+    var storeSize = 58;
+    var storeText = d.store || '가게 이름';
+    for (; storeSize >= 34; storeSize -= 2) {
+      setFont(ctx, 800, storeSize, -storeSize * 0.02);
+      if (ctx.measureText(storeText).width <= maxW) break;
+    }
+    setFont(ctx, 800, storeSize, -storeSize * 0.02);
+    ctx.fillStyle = ink;
+    ctx.textAlign = 'left';
+    ctx.fillText(storeText, PAD, footerTop + 78);
+
+    // 위치 · 연락처
+    var infoParts = [];
+    if (d.location) infoParts.push(d.location);
+    if (d.contact) infoParts.push(d.contact);
+    var infoText = infoParts.join('  ·  ');
+    if (infoText) {
+      var infoSize = 35;
+      for (; infoSize >= 24; infoSize -= 2) {
+        setFont(ctx, 500, infoSize, 0);
+        if (ctx.measureText(infoText).width <= maxW) break;
+      }
+      setFont(ctx, 500, infoSize, 0);
+      ctx.fillStyle = subCol;
+      ctx.fillText(infoText, PAD, footerTop + 134);
+    }
+
+    // 워터마크 (무료 기본값 · 우측 하단)
+    if (!state.pro) {
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      setFont(ctx, 600, 26, 0);
+      ctx.fillStyle = wmCol;
+      ctx.textAlign = 'right';
+      ctx.fillText(WATERMARK, W - PAD, H - 44);
+      ctx.textAlign = 'left';
+    }
+    ctx.restore();
+
+    // 디바이스 픽셀 ratio 표기 라벨 갱신은 호출부에서
+  }
+
+  var rafPending = false;
+  function scheduleDraw() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(function () {
+      rafPending = false;
+      try { drawCard(); } catch (e) { console.error(e); }
+      updateDimLabel();
+    });
+  }
+
+  function updateDimLabel() {
+    var dim = RATIOS[state.ratio];
+    dimLabel.textContent = dim.w + ' × ' + dim.h + ' px · PNG';
+  }
+
+  /* ───────────── 캡션 ───────────── */
+  function buildCaption() {
+    var d = cardData();
+    var p = currentPreset();
+    var locWord = (d.location || '').split(/[\s·]/)[0] || '';
+    var tags = p.tags.map(function (tg) {
+      if (locWord && locWord.length >= 2 && locWord.length <= 5) return tg.replace('#하남', '#' + locWord);
+      return tg;
+    });
+    var lines = [];
+    if (d.headline) lines.push(d.headline);
+    if (d.sub) lines.push(d.sub);
+    lines.push('');
+    if (d.store || d.location) lines.push('📍 ' + [d.store, d.location].filter(Boolean).join(' · '));
+    if (d.contact) lines.push('☎ ' + d.contact);
+    lines.push('');
+    lines.push('저장해두고 방문할 때 보여주세요!');
+    lines.push('');
+    lines.push(tags.join(' '));
+    return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function updateCaption() {
+    var val = buildCaption();
+    if (captionEl.value !== val) captionEl.value = val;
+  }
+
+  /* ───────────── UI 구성: 프리셋 / 스타일 / 테마 ───────────── */
+  function buildPresets() {
+    PRESETS.forEach(function (p, idx) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'preset';
+      b.setAttribute('aria-pressed', idx === state.presetIdx ? 'true' : 'false');
+      b.dataset.idx = String(idx);
+      var emo = document.createElement('span');
+      emo.className = 'emo';
+      emo.setAttribute('aria-hidden', 'true');
+      emo.textContent = p.emoji;
+      var tx = document.createElement('span');
+      tx.textContent = p.label;
+      b.appendChild(emo);
+      b.appendChild(tx);
+      b.addEventListener('click', function () { applyPreset(idx, true); });
+      presetGrid.appendChild(b);
+    });
+  }
+
+  function buildStyleChips() {
+    STYLE_NAMES.forEach(function (name, idx) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.setAttribute('aria-pressed', idx === state.styleIdx ? 'true' : 'false');
+      b.textContent = name;
+      b.addEventListener('click', function () {
+        state.styleIdx = idx;
+        rotateVariant(idx);
+        generateHook(true);
+        toast('「' + STYLE_NAMES[idx] + '」 훅 카피로 바꿨어요');
+      });
+      styleChips.appendChild(b);
+    });
+  }
+
+  function buildThemes() {
+    Object.keys(THEMES).forEach(function (key) {
+      var t = THEMES[key];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'theme-btn';
+      b.dataset.theme = key;
+      b.setAttribute('aria-pressed', key === state.themeKey && state.bgMode === 'theme' ? 'true' : 'false');
+      b.setAttribute('aria-label', '테마 ' + t.name);
+      var sw = document.createElement('span');
+      sw.className = 'theme-swatch';
+      sw.style.background = t.css;
+      sw.setAttribute('aria-hidden', 'true');
+      var nm = document.createElement('span');
+      nm.className = 'theme-name';
+      nm.textContent = t.name;
+      b.appendChild(sw);
+      b.appendChild(nm);
+      b.addEventListener('click', function () {
+        state.themeKey = key;
+        state.bgMode = 'theme';
+        syncBackgroundUI();
+        scheduleDraw();
+      });
+      themeGrid.appendChild(b);
+    });
+  }
+
+  function syncBackgroundUI() {
+    // 테마 버튼 상태
+    Array.prototype.forEach.call(themeGrid.children, function (b) {
+      b.setAttribute('aria-pressed', (state.bgMode === 'theme' && b.dataset.theme === state.themeKey) ? 'true' : 'false');
+    });
+    // 사진 칩
+    if (state.photo) {
+      photoInfo.hidden = false;
+      photoInfo.innerHTML = '';
+      var chip = document.createElement('span');
+      chip.className = 'photo-chip';
+      var im = document.createElement('img');
+      im.alt = '';
+      im.src = state.photo.src;
+      var nm = document.createElement('span');
+      nm.className = 'name';
+      nm.textContent = state.photoName || '내 사진';
+      chip.appendChild(im); chip.appendChild(nm);
+      photoInfo.appendChild(chip);
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'btn small';
+      rm.textContent = '사진 빼기';
+      rm.addEventListener('click', removePhoto);
+      photoInfo.appendChild(rm);
+    } else {
+      photoInfo.hidden = true;
+      photoInfo.innerHTML = '';
+    }
+    // 오버레이 슬라이더 활성 여부: 사진 배경일 때만
+    var photoActive = state.bgMode === 'photo' && !!state.photo;
+    overlayRange.disabled = !photoActive;
+    overlayOut.textContent = state.overlay + '%';
+  }
+
+  function syncProUI() {
+    proToggle.setAttribute('aria-checked', state.pro ? 'true' : 'false');
+  }
+
+  function syncStyleUI() {
+    Array.prototype.forEach.call(styleChips.children, function (b, i) {
+      b.setAttribute('aria-pressed', i === state.styleIdx ? 'true' : 'false');
+    });
+  }
+
+  /* ───────────── 프리셋 적용 / 훅 생성 ───────────── */
+  function rotateVariant(idx) {
+    var len = currentPreset().hooks[idx].length;
+    state.variantIdx[idx] = (state.variantIdx[idx] + 1) % len;
+    return state.variantIdx[idx];
+  }
+
+  function generateHook(skipToast) {
+    var p = currentPreset();
+    var styleIdx = state.styleIdx;
+    var vIdx = state.variantIdx[styleIdx] % p.hooks[styleIdx].length;
+    var d = cardData();
+    var ctxData = { store: d.store, location: d.location, contact: d.contact, offer: d.offer };
+    var res = p.hooks[styleIdx][vIdx](ctxData);
+    headIn.value = res.h;
+    subIn.value = res.s;
+    badgeIn.value = res.b;
+    state.lastOffer = d.offer;
+    syncStyleUI();
+    scheduleDraw();
+    updateCaption();
+    if (!skipToast) {
+      // 토스트는 호출부에서
+    }
+  }
+
+  function applyPreset(idx, notify) {
+    var p = PRESETS[idx];
+    state.presetIdx = idx;
+    state.variantIdx = [0, 0, 0, 0, 0];
+    storeIn.value = p.store;
+    locIn.value = p.location;
+    contactIn.value = p.contact;
+    offerIn.value = p.offer;
+    state.themeKey = p.theme;
+    state.bgMode = 'theme';
+    Array.prototype.forEach.call(presetGrid.children, function (b, i) {
+      b.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+    });
+    generateHook(true);
+    syncBackgroundUI();
+    scheduleDraw();
+    updateCaption();
+    if (notify) toast('「' + p.label + '」 예시를 채웠어요 — ⚡ 훅을 눌러 문장을 바꿔보세요');
+  }
+
+  /* ───────────── 사진 ───────────── */
+  function removePhoto() {
+    state.photo = null;
+    state.photoName = '';
+    state.bgMode = 'theme';
+    fileInput.value = '';
+    syncBackgroundUI();
+    scheduleDraw();
+    toast('사진을 뺐어요 — 스튜디오 테마로 돌아왔어요');
+  }
+
+  function handleFile(file) {
+    if (!file) return;
+    if (!file.type || file.type.indexOf('image/') !== 0) {
+      toast('이미지 파일(JPG·PNG·HEIC)만 올릴 수 있어요');
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        state.photo = img;
+        state.photoName = file.name || '내 사진';
+        state.bgMode = 'photo';
+        if (state.overlay < 25) state.overlay = 40;
+        overlayRange.value = String(state.overlay);
+        syncBackgroundUI();
+        scheduleDraw();
+        toast('사진을 올렸어요 — 오버레이를 조절해 글자가 잘 보이게 해보세요');
+      };
+      img.onerror = function () { toast('사진을 불러오지 못했어요. 다른 이미지로 다시 시도해 주세요'); };
+      img.src = reader.result;
+    };
+    reader.onerror = function () { toast('사진을 읽지 못했어요'); };
+    reader.readAsDataURL(file);
+  }
+
+  /* ───────────── Pro 모달 ───────────── */
+  function openModal() {
+    modal.hidden = false;
+    var saved = safeGet('adcard:waitlist');
+    if (saved) {
+      try {
+        var j = JSON.parse(saved);
+        if (j && j.email) emailIn.value = j.email;
+      } catch (e) {}
+    }
+    setTimeout(function () { emailIn.focus(); }, 60);
+  }
+  function closeModal() { modal.hidden = true; }
+
+  function isValidEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  }
+
+  function enableProPreview() {
+    state.pro = true;
+    syncProUI();
+    scheduleDraw();
+  }
+
+  function handleProToggle() {
+    if (state.pro) {
+      state.pro = false;
+      syncProUI();
+      scheduleDraw();
+      toast('워터마크를 다시 켰어요 (무료 카드)');
+      return;
+    }
+    var saved = safeGet('adcard:waitlist');
+    if (saved) {
+      enableProPreview();
+      toast('Pro 미리보기 — 워터마크를 숨겼어요');
+    } else {
+      openModal();
+    }
+  }
+
+  notifyForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = emailIn.value.trim();
+    if (!isValidEmail(email)) {
+      toast('이메일 주소를 정확히 입력해 주세요 (예: boss@cafe.kr)');
+      emailIn.focus();
+      return;
+    }
+    var ok = safeSet('adcard:waitlist', JSON.stringify({ email: email, at: new Date().toISOString() }));
+    closeModal();
+    enableProPreview();
+    toast(ok
+      ? '사전 알림 신청 완료! Pro 미리보기로 워터마크를 잠시 꺼 드려요 ✨'
+      : '사전 알림 신청 완료! Pro 미리보기로 워터마크를 잠시 꺼 드려요 ✨ (이 브라우저 저장은 제한됨)', 3200);
+  });
+
+  btnCloseModal.addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+
+  /* ───────────── 저장 · 복사 ───────────── */
+  function downloadPNG() {
+    scheduleDraw();
+    // 즉시 그려서 저장 (rAF 대기 없이 최신 상태 보장)
+    drawCard();
+    var dim = RATIOS[state.ratio];
+    var d = cardData();
+    var safeName = (d.store || '우리 가게').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 24);
+    var a = document.createElement('a');
+    a.download = '10초광고카드_' + safeName + '_' + dim.w + 'x' + dim.h + '.png';
+    a.href = canvas.toDataURL('image/png');
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { a.remove(); }, 400);
+    toast('PNG 저장 완료 · ' + dim.w + ' × ' + dim.h + 'px 고화질');
+  }
+
+  function copyCaption() {
+    updateCaption();
+    captionEl.focus({ preventScroll: true });
+    captionEl.select();
+    try { captionEl.setSelectionRange(0, captionEl.value.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (ok) {
+      toast('캡션을 복사했어요! 인스타·당근에 붙여넣으세요 💬');
+    } else {
+      toast('캡션 칸이 선택됐어요 — 길게 눌러 복사해 주세요');
+    }
+  }
+
+  /* ───────────── 이벤트 연결 ───────────── */
+  [storeIn, locIn, contactIn, headIn, subIn, badgeIn].forEach(function (el) {
+    el.addEventListener('input', function () {
+      scheduleDraw();
+      updateCaption();
+    });
+  });
+
+  offerIn.addEventListener('input', function () {
+    // 서브 한 줄이 직전 혜택 문구 그대로였다면 함께 갱신
+    if (state.lastOffer && subIn.value.trim() === state.lastOffer) {
+      subIn.value = offerIn.value.trim();
+      state.lastOffer = offerIn.value.trim();
+    }
+    scheduleDraw();
+    updateCaption();
+  });
+
+  btnHook.addEventListener('click', function () {
+    // 5가지 스타일 순환
+    state.styleIdx = (state.styleIdx + 1) % STYLE_NAMES.length;
+    rotateVariant(state.styleIdx);
+    generateHook(true);
+    toast('⚡ ' + STYLE_NAMES[state.styleIdx] + ' 훅 카피 — 다시 누르면 다음 문장');
+  });
+
+  btnPhoto.addEventListener('click', function () { fileInput.click(); });
+  fileInput.addEventListener('change', function () {
+    handleFile(fileInput.files && fileInput.files[0]);
+    fileInput.value = ''; // 같은 파일 재선택 가능하게
+  });
+
+  ratioSeg.addEventListener('click', function (e) {
+    var btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    state.ratio = btn.dataset.ratio;
+    Array.prototype.forEach.call(ratioSeg.children, function (b) {
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+    scheduleDraw();
+    updateDimLabel();
+  });
+
+  posRange.addEventListener('input', function () {
+    state.pos = Number(posRange.value);
+    posOut.textContent = state.pos + '%';
+    scheduleDraw();
+  });
+  overlayRange.addEventListener('input', function () {
+    state.overlay = Number(overlayRange.value);
+    overlayOut.textContent = state.overlay + '%';
+    scheduleDraw();
+  });
+
+  proToggle.addEventListener('click', handleProToggle);
+  btnDownload.addEventListener('click', downloadPNG);
+  btnCopy.addEventListener('click', copyCaption);
+
+  /* ───────────── 초기화 ───────────── */
+  buildPresets();
+  buildStyleChips();
+  buildThemes();
+  applyPreset(0, false);
+  syncProUI();
+  updateDimLabel();
+
+  // Pretendard 웹폰트가 늦게 로드되면 다시 그리기
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { scheduleDraw(); });
+    if (document.fonts.addEventListener) {
+      document.fonts.addEventListener('loadingdone', function () { scheduleDraw(); });
+    }
+  }
+  window.addEventListener('load', function () { scheduleDraw(); });
+})();
+</script>
+</body>
+</html>

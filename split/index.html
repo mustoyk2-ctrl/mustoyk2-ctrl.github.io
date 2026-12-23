@@ -632,7 +632,7 @@
     color: var(--quiet);
     margin: 0;
   }
-  .inv-text { min-height: 84px; }
+  .inv-text { min-height: 84px; overflow-y: hidden; }
   .footer-note {
     text-align: center;
     font-size: 12px;
@@ -1458,6 +1458,7 @@
       noteEl.textContent = '총 금액과 인원만 넣으면 1인당 금액을 바로 계산해요.';
       txtEl.value = '';
       txtEl.hidden = true;
+      txtEl.style.height = '';
       return;
     }
     const per = invPerValue();
@@ -1471,6 +1472,9 @@
     noteEl.textContent = note;
     txtEl.value = buildInvText();
     txtEl.hidden = false;
+    txtEl.style.height = 'auto';
+    txtEl.style.height = Math.min(260, Math.max(84, txtEl.scrollHeight + 2)) + 'px';
+    txtEl.scrollTop = 0;
   }
 
   function buildInvText() {

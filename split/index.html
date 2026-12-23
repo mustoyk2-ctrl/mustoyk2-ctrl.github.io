@@ -563,6 +563,76 @@
     transform: translateX(-50%) translateY(0);
   }
   svg.glyph { width: 18px; height: 18px; flex-shrink: 0; }
+  /* ⚡ Quick 1/N calculator */
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--fill);
+    border-radius: var(--radius-part);
+    padding: 0 4px;
+    min-height: 44px;
+  }
+  .step-btn {
+    appearance: none;
+    border: 0;
+    width: 40px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .step-btn:active { transform: scale(.94); }
+  .step-btn:disabled { opacity: .35; cursor: default; }
+  .step-val {
+    flex: 1;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .inv-result {
+    background: var(--fill);
+    border-radius: var(--radius-part);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .inv-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .inv-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--quiet);
+  }
+  .inv-per {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--green);
+    font-variant-numeric: tabular-nums;
+  }
+  .inv-per.empty { color: var(--faint); }
+  .inv-note {
+    font-size: 12px;
+    color: var(--quiet);
+    margin: 0;
+  }
+  .inv-text { min-height: 84px; }
   .footer-note {
     text-align: center;
     font-size: 12px;
@@ -597,6 +667,7 @@
     <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
     <symbol id="glyph-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
     <symbol id="glyph-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="m6 7 1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
+    <symbol id="glyph-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
   </defs>
 </svg>
 <div class="wrap">
@@ -637,6 +708,54 @@
     </div>
   </section>
 
+  <!-- ⚡ Super-simple 1/N Calculator -->
+  <section class="card" id="invCard">
+    <div class="card-head">
+      <h2 class="card-title">⚡ 초간단 1/N 계산</h2>
+      <span class="caption">금액과 인원만 넣으면 끝</span>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="invAmount">총 금액 (원)</label>
+        <input id="invAmount" type="number" inputmode="numeric" placeholder="예: 120000">
+      </div>
+      <div class="field">
+        <label id="invCountLabel">인원</label>
+        <div class="stepper" role="group" aria-labelledby="invCountLabel">
+          <button class="step-btn" id="invMinus" type="button" aria-label="한 명 빼기">−</button>
+          <span class="step-val" id="invCount" aria-live="polite">2명</span>
+          <button class="step-btn" id="invPlus" type="button" aria-label="한 명 더하기">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="quick-bar" aria-label="금액 더하기">
+      <button class="quick-pill" type="button" data-inv-amt="10000">+1만</button>
+      <button class="quick-pill" type="button" data-inv-amt="30000">+3만</button>
+      <button class="quick-pill" type="button" data-inv-amt="50000">+5만</button>
+      <button class="quick-pill" type="button" data-inv-amt="100000">+10만</button>
+    </div>
+    <div class="field">
+      <label>반올림 단위</label>
+      <div class="seg" role="group" aria-label="1/N 반올림 단위">
+        <button type="button" data-inv-round="1">1원</button>
+        <button type="button" data-inv-round="100" class="active">100원</button>
+        <button type="button" data-inv-round="1000">1,000원</button>
+      </div>
+    </div>
+    <div class="inv-result">
+      <div class="inv-line">
+        <span class="inv-label">1인당</span>
+        <span class="inv-per empty" id="invPer">—</span>
+      </div>
+      <p class="inv-note" id="invNote">총 금액과 인원만 넣으면 1인당 금액을 바로 계산해요.</p>
+    </div>
+    <textarea class="copy-area inv-text" id="invText" readonly hidden aria-label="1/N 카톡 문구"></textarea>
+    <button class="btn-main" id="btnInvCopy" type="button">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>
+      카톡 문구 복사
+    </button>
+  </section>
+
   <!-- PNG Ticket / Text Preview -->
   <section class="card preview-box" id="ticketBox">
     <div class="card-head">
@@ -666,7 +785,7 @@
       <h2 class="card-title">한 줄 자동 입력</h2>
       <button class="text-btn" id="btnQuickDemo" type="button" style="min-height:32px;">예시 넣기</button>
     </div>
-    <textarea class="quick-textarea" id="quickInput" placeholder="말하듯 한 줄로 치세요!&#10;예: 철수 숙소 24만 영희 렌트 10만 민수 고기 8만&#10;특정 인원만: 나 술값 4만 (철수 나)"></textarea>
+    <textarea class="quick-textarea" id="quickInput" placeholder="말하듯 한 줄로 치세요!&#10;예: 철수 숙소 24만 영희 렌트 10만 민수 고기 8만&#10;이름 없이: 12만 4명&#10;특정 인원만: 나 술값 4만 (철수 나)"></textarea>
     <div class="two-btns">
       <button class="btn-soft" id="btnQuickAdd" type="button" style="min-height:46px;">기존에 추가</button>
       <button class="btn-main" id="btnQuickReplace" type="button" style="min-height:46px;">이걸로 바로 정산</button>
@@ -789,6 +908,8 @@
   };
   let selectedSplit = new Set(DEFAULT_MEMBERS);
   let lastObjectUrl = null;
+  let invCount = 2;
+  let invRound = 100;
 
   const $ = id => document.getElementById(id);
   const fmt = n => Math.round(n).toLocaleString('ko-KR');
@@ -823,6 +944,12 @@
       if (roundRaw !== null) {
         const r = Number(roundRaw);
         if ([1, 100, 1000].includes(r)) state.round = r;
+      }
+
+      const invRoundRaw = localStorage.getItem(PREFIX + 'invRound');
+      if (invRoundRaw !== null) {
+        const r = Number(invRoundRaw);
+        if ([1, 100, 1000].includes(r)) invRound = r;
       }
 
       const hasInit = localStorage.getItem(PREFIX + 'init');
@@ -938,7 +1065,7 @@
     $('heroCountPill').textContent = `${state.members.length}명 · 지출 ${state.expenses.length}건`;
     $('heroTransferPill').textContent = transfers.length === 0 ? '정산 완료' : `최소 ${transfers.length}번 송금`;
 
-    document.querySelectorAll('.seg button').forEach(b => {
+    document.querySelectorAll('.seg button[data-round]').forEach(b => {
       b.classList.toggle('active', Number(b.dataset.round) === state.round);
     });
 
@@ -1214,19 +1341,35 @@
     return num > 0 ? Math.round(num) : 0;
   }
 
+  const INV_RE = /(?:^|[\s,;])(?:(?:총|합계|total)\s*)?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\s*(?:만(?:\s*\d+\s*천?)?|천|원)\s*원?)\s*(?:[/÷]|나누기)?\s*((?:\d{1,3}(?:,\d{3})+|\d+)\s*(?:명|인))(?=\s|$|[),.;!~])/gi;
+
   function parseOneLine(text) {
     const items = [];
     const members = [];
+    const simple = [];
     const seen = new Set();
     const addMember = n => {
       const name = n.trim();
       if (name && !seen.has(name)) { seen.add(name); members.push(name); }
     };
 
+    // 1/N shorthand: "12만 4명", "120000원 5명", "총 15만 3명" — no name needed
+    let work = text;
+    INV_RE.lastIndex = 0;
+    let im;
+    while ((im = INV_RE.exec(text)) !== null) {
+      const total = parseKoreanMoney(im[1].trim());
+      const count = parseInt(im[2].replace(/[^\d]/g, ''), 10);
+      if (total > 0 && count > 0) {
+        simple.push({ total, count });
+        work = work.slice(0, im.index) + ' '.repeat(im[0].length) + work.slice(im.index + im[0].length);
+      }
+    }
+
     // Match each entry: "<payer> [optional title words] <amount>[만|천|원] [(split names)]"
     const re = /([^\s,;\n()]+)(?:\s+([^\d,;\n()]+?))?\s+(\d+(?:,\d{3})*(?:\.\d+)?\s*(?:만(?:\s*\d+\s*천?)?|천|원))(?:\s*\(([^)]+)\))?/g;
     let match;
-    while ((match = re.exec(text)) !== null) {
+    while ((match = re.exec(work)) !== null) {
       const payer = match[1].trim();
       const titleRaw = (match[2] || '').replace(/^\s*(이|가|은|는)\s*/, '').trim();
       const amount = parseKoreanMoney(match[3]);
@@ -1245,7 +1388,7 @@
         split
       });
     }
-    return { items, members };
+    return { items, members, simple };
   }
 
   function applyQuickInput(replaceAll) {
@@ -1255,9 +1398,21 @@
       $('quickInput').focus();
       return;
     }
-    const { items, members } = parseOneLine(raw);
+    const { items, members, simple } = parseOneLine(raw);
+    if (simple.length > 0) {
+      const s = simple[0];
+      invCount = Math.max(1, Math.min(99, s.count));
+      $('invAmount').value = s.total;
+      updateInv();
+    }
     if (items.length === 0) {
-      showToast('예: 철수 숙소 24만 영희 렌트 10만');
+      if (simple.length > 0) {
+        $('quickInput').value = '';
+        $('invCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(`1/N 계산 완료! 1인당 ${$('invPer').textContent}`);
+        return;
+      }
+      showToast('예: 철수 숙소 24만 영희 렌트 10만 · 12만 4명');
       return;
     }
     if (replaceAll) {
@@ -1277,8 +1432,108 @@
     selectedSplit = new Set(state.members);
     $('quickInput').value = '';
     render();
-    showToast(`${items.length}건 자동 정리 완료!`);
+    showToast(`${items.length}건 자동 정리 완료!` + (simple.length > 0 ? ` · 1/N 1인당 ${$('invPer').textContent}` : ''));
   }
+
+  function invPerValue() {
+    const amount = Number($('invAmount').value) || 0;
+    if (amount <= 0) return 0;
+    return Math.max(1, Math.ceil((amount / invCount) / invRound) * invRound);
+  }
+
+  function updateInv() {
+    $('invCount').textContent = `${invCount}명`;
+    $('invMinus').disabled = invCount <= 1;
+    $('invPlus').disabled = invCount >= 99;
+    document.querySelectorAll('.seg button[data-inv-round]').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.invRound) === invRound);
+    });
+    const amount = Number($('invAmount').value) || 0;
+    const perEl = $('invPer');
+    const noteEl = $('invNote');
+    const txtEl = $('invText');
+    if (!(amount > 0)) {
+      perEl.textContent = '—';
+      perEl.classList.add('empty');
+      noteEl.textContent = '총 금액과 인원만 넣으면 1인당 금액을 바로 계산해요.';
+      txtEl.value = '';
+      txtEl.hidden = true;
+      return;
+    }
+    const per = invPerValue();
+    const collected = per * invCount;
+    const diff = collected - amount;
+    perEl.textContent = `${fmt(per)}원`;
+    perEl.classList.remove('empty');
+    let note = `총 ${fmt(amount)}원 ÷ ${invCount}명`;
+    if (diff === 0) note += ' · 딱 나누어떨어져요';
+    else note += ` · ${fmt(invRound)}원 단위 올림 (${fmt(diff)}원 차이)`;
+    noteEl.textContent = note;
+    txtEl.value = buildInvText();
+    txtEl.hidden = false;
+  }
+
+  function buildInvText() {
+    const amount = Number($('invAmount').value) || 0;
+    if (amount <= 0) return '';
+    const per = invPerValue();
+    const collected = per * invCount;
+    const diff = collected - amount;
+    const lines = [];
+    lines.push(`[${state.title || '모임'} · 1/N 정산]`);
+    lines.push(`총 ${fmt(amount)}원 ÷ ${invCount}명`);
+    lines.push(`1인당 ${fmt(per)}원`);
+    if (diff > 0) {
+      lines.push(`※ ${fmt(invRound)}원 단위 올림 · 실제 걷는 금액 ${fmt(collected)}원`);
+    }
+    if (state.account.trim()) {
+      lines.push('');
+      lines.push(`입금 계좌: ${state.account.trim()}`);
+    }
+    lines.push('');
+    lines.push('— 1초모임정산으로 계산했어요');
+    lines.push('https://mustoyk2-ctrl.github.io/split/');
+    return lines.join('\n');
+  }
+
+  $('invAmount').addEventListener('input', updateInv);
+  document.querySelectorAll('[data-inv-amt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cur = Number($('invAmount').value) || 0;
+      $('invAmount').value = cur + Number(btn.dataset.invAmt);
+      updateInv();
+    });
+  });
+  $('invMinus').addEventListener('click', () => {
+    invCount = Math.max(1, invCount - 1);
+    updateInv();
+  });
+  $('invPlus').addEventListener('click', () => {
+    invCount = Math.min(99, invCount + 1);
+    updateInv();
+  });
+  document.querySelectorAll('.seg button[data-inv-round]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      invRound = Number(btn.dataset.invRound);
+      saveKey('invRound', String(invRound));
+      updateInv();
+    });
+  });
+  $('btnInvCopy').addEventListener('click', () => {
+    const ta = $('invText');
+    if (!ta.value) {
+      showToast('금액을 먼저 입력해 주세요');
+      $('invAmount').focus();
+      return;
+    }
+    ta.hidden = false;
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch {}
+    showToast(ok ? '복사했어요! 단톡방에 붙여넣으세요' : '전체 선택했어요. 길게 눌러 복사해 주세요');
+  });
 
   $('btnQuickDemo').addEventListener('click', () => {
     $('quickInput').value = '철수 숙소 24만 영희 렌트 10만 민수 고기 8만 나 술값 4만 (철수 나)';
@@ -1295,7 +1550,7 @@
   });
 
   // Events
-  document.querySelectorAll('.seg button').forEach(btn => {
+  document.querySelectorAll('.seg button[data-round]').forEach(btn => {
     btn.addEventListener('click', () => {
       state.round = Number(btn.dataset.round);
       saveKey('round', String(state.round));
@@ -1388,14 +1643,6 @@
     ta.select();
     let ok = false;
     try { ok = document.execCommand('copy'); } catch {}
-    if (!ok && navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(ta.value).then(() => {
-        showToast('복사했어요! 단톡방에 붙여넣으세요');
-      }).catch(() => {
-        showToast('전체 선택했어요. 복사 눌러 주세요');
-      });
-      return;
-    }
     showToast(ok ? '복사했어요! 단톡방에 붙여넣으세요' : '전체 선택했어요. 복사 눌러 주세요');
   });
 
@@ -1414,6 +1661,7 @@
 
   loadState();
   render();
+  updateInv();
 })();
 </script>
 </body>
